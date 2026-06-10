@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstraGen Team Head Review AY 2025-26</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F3864;--navyL:#2E5496;--teal:#2E75B6;--tealP:#DEEAF1;
+  --green:#375623;--greenP:#E2EFDA;--amber:#C55A11;--amberP:#FFF2CC;
+  --red:#C00000;--redP:#FCE4D6;--purple:#7030A0;--purpleP:#EAD1DC;
+  --g1:#F5F7FA;--g2:#E2E8F0;--g3:#64748B;--g4:#334155;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0D1B2A;color:var(--g4);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(46,117,182,.15),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(55,86,35,.1),transparent 60%),
+    linear-gradient(135deg,#0D1B2A,#1a2840 50%,#0D1B2A)}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+/* topbar */
+.top{background:rgba(31,56,100,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(46,117,182,.3);
+  padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;
+  position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:12px}
+.bm{width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,var(--teal),var(--navyL));
+  display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;
+  font-size:16px;color:#fff;font-weight:700}
+.bn{font-size:13px;font-weight:600;color:#fff;letter-spacing:.05em}
+.bs{font-size:11px;color:rgba(255,255,255,.5)}
+.tr{display:flex;align-items:center;gap:1rem}
+.rbadge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase}
+.rb-r{background:rgba(46,117,182,.25);color:#7EC8E3;border:1px solid rgba(46,117,182,.4)}
+.rb-t{background:rgba(197,90,17,.25);color:#FFC87A;border:1px solid rgba(197,90,17,.4)}
+.rb-p{background:rgba(55,86,35,.25);color:#9BE087;border:1px solid rgba(55,86,35,.4)}
+/* main */
+.main{flex:1;padding:2rem;max-width:1100px;margin:0 auto;width:100%}
+/* home */
+.home{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:calc(100vh - 60px);padding:3rem 1rem;text-align:center}
+.home h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3rem);color:#fff;margin-bottom:.5rem}
+.home .sub{color:rgba(255,255,255,.5);font-size:15px;margin-bottom:3rem}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;width:100%;max-width:820px}
+.rcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:2rem;cursor:pointer;transition:all .25s;text-align:center}
+.rcard:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.rcard.ct:hover{border-color:var(--teal)}.rcard.ca:hover{border-color:var(--amber)}.rcard.cg:hover{border-color:var(--green)}
+.ri{font-size:2.5rem;margin-bottom:1rem}.rcard h2{font-size:18px;font-weight:600;color:#fff;margin-bottom:.5rem}
+.rcard p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6}
+/* card */
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.15);overflow:hidden;margin-bottom:1.5rem}
+.ch{padding:1.25rem 1.75rem;display:flex;align-items:center;justify-content:space-between}
+.ch h2{font-family:'DM Serif Display',serif;font-size:20px;color:#fff}
+.ch p{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px}
+.cb{padding:1.75rem}
+.hn{background:linear-gradient(135deg,var(--navy),var(--navyL))}
+.ht{background:linear-gradient(135deg,var(--teal),#1a5fa0)}
+.hg{background:linear-gradient(135deg,var(--green),#4a7a2e)}
+.hp{background:linear-gradient(135deg,var(--purple),#5a1a80)}
+.ha{background:linear-gradient(135deg,var(--amber),#a04010)}
+/* form */
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:12px;font-weight:600;color:var(--g3);text-transform:uppercase;letter-spacing:.05em}
+.fg input,.fg select,.fg textarea{border:1.5px solid var(--g2);border-radius:8px;padding:10px 14px;
+  font-size:14px;font-family:'DM Sans',sans-serif;color:var(--g4);background:var(--g1);width:100%;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+.fg textarea{resize:vertical;min-height:80px}
+/* kpi */
+.krow{border:1px solid var(--g2);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.khead{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--g1)}
+.kn{font-size:13px;font-weight:600;color:var(--g4);flex:1}
+.kw{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;font-family:'JetBrains Mono',monospace}
+.kw.kn-c{background:rgba(31,56,100,.12);color:var(--navy)}
+.kw.kt-c{background:rgba(46,117,182,.12);color:var(--teal)}
+.kw.kp-c{background:rgba(112,48,160,.12);color:var(--purple)}
+.kw.ku-c{background:rgba(197,90,17,.12);color:var(--amber)}
+.kb{padding:12px 14px;background:#fff}
+/* bands */
+.bands{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.band{border-radius:6px;padding:8px 10px;font-size:11px;line-height:1.5}
+.bl{font-weight:700;font-size:10px;display:block;margin-bottom:3px}
+.band.b1{background:#FCE4D6}.band.b2{background:#FFF2CC}.band.b3{background:#DEEAF1}.band.b4{background:#E2EFDA}
+.band.b1 .bl{color:var(--red)}.band.b2 .bl{color:#7F6000}.band.b3 .bl{color:#1A3D5C}.band.b4 .bl{color:var(--green)}
+/* slider */
+.srow{display:flex;align-items:center;gap:12px}
+input[type=range]{width:100%;height:6px;border-radius:3px;-webkit-appearance:none;appearance:none;
+  background:var(--g2);cursor:pointer;border:none;padding:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--teal);cursor:pointer;box-shadow:0 2px 6px rgba(46,117,182,.4)}
+input[type=range]:disabled{opacity:.4;cursor:default}
+.bub{min-width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:#fff}
+/* reviewer grid */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rg label{font-size:11px;font-weight:600;color:var(--g3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:block}
+/* buttons */
+.btn{padding:11px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;
+  transition:all .2s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.bn-b{background:var(--navy);color:#fff}.bn-b:hover{background:var(--navyL)}
+.bt-b{background:var(--teal);color:#fff}.bt-b:hover{background:#1a5fa0}
+.bg-b{background:var(--green);color:#fff}.bg-b:hover{background:#4a7a2e}
+.ba-b{background:var(--amber);color:#fff}.ba-b:hover{background:#a04010}
+.bx-b{background:transparent;color:var(--g3);border:1.5px solid var(--g2)}
+.bx-b:hover{border-color:var(--teal);color:var(--teal)}
+.bs-b{padding:7px 14px;font-size:12px}
+.abar{display:flex;justify-content:flex-end;gap:12px;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--g2)}
+/* score strip */
+.ss{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--g2);border-radius:10px;overflow:hidden;margin-top:1rem}
+.ssi{background:#fff;padding:14px;text-align:center}
+.ssi .l{font-size:11px;color:var(--g3);margin-bottom:4px}
+.ssi .v{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
+/* dashboard */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.sc{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden}
+.sc-h{padding:14px 18px;background:linear-gradient(135deg,var(--navy),var(--navyL));
+  display:flex;align-items:center;justify-content:space-between}
+.sc-n{font-weight:600;color:#fff;font-size:15px}.sc-d{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+.sc-b{padding:14px 18px}.sc-m{font-size:12px;color:var(--g3);margin-bottom:10px}
+.pill{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
+.p-pend{background:var(--amberP);color:var(--amber)}.p-rev{background:var(--tealP);color:#1A3D5C}.p-done{background:var(--greenP);color:var(--green)}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.msi{background:var(--g1);border-radius:6px;padding:8px;text-align:center}
+.msi .ml{font-size:10px;color:var(--g3);display:block;margin-bottom:2px}
+.msi .mv{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{padding:10px 14px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;
+  letter-spacing:.04em;background:var(--navy);color:#fff}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--g2)}
+.tbl tr:hover td{background:var(--g1)}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+/* stats */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.5rem}
+.scard{background:#fff;border-radius:12px;padding:1.25rem;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.scard .sl{font-size:11px;color:var(--g3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.scard .sv{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700}
+/* toast */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:999;background:var(--navy);color:#fff;
+  padding:14px 20px;border-radius:10px;font-size:13px;font-weight:500;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(100px);opacity:0;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);max-width:320px;display:block}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.ok{background:var(--green)}.toast.err{background:var(--red)}
+/* misc */
+.div{height:1px;background:var(--g2);margin:1.25rem 0}
+.back{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.6);font-size:13px;
+  cursor:pointer;margin-bottom:1.5rem;background:none;border:none;font-family:inherit;padding:0}
+.back:hover{color:#fff}
+.empty{text-align:center;padding:4rem 2rem;color:rgba(255,255,255,.4);font-size:15px}
+.mt{margin-top:1rem}.mt2{margin-top:1.5rem}
+@media(max-width:640px){.bands{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr}.rg{grid-template-columns:1fr}.ms{grid-template-columns:repeat(2,1fr)}}
+.pin-overlay{position:fixed;inset:0;background:rgba(13,27,42,.97);z-index:500;display:flex;align-items:center;justify-content:center}
+.pin-box{background:#fff;border-radius:16px;padding:2.5rem;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.pin-box h2{font-family:'DM Serif Display',serif;font-size:22px;color:#1F3864;margin-bottom:.5rem}
+.pin-box p{font-size:13px;color:#64748B;margin-bottom:1.5rem}
+.pin-input{width:100%;border:2px solid #E2E8F0;border-radius:10px;padding:14px;font-size:24px;text-align:center;letter-spacing:.3em;font-family:'JetBrains Mono',monospace;color:#334155;outline:none;transition:border-color .2s;display:block;box-sizing:border-box}
+.pin-input:focus{border-color:#2E75B6}
+.pin-err{color:#C00000;font-size:13px;margin-top:.75rem;min-height:20px}
+.pin-btn{margin-top:1rem;width:100%;padding:12px;border-radius:10px;background:#1F3864;color:#fff;border:none;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.pin-btn:hover{background:#2E5496}
+.pin-back{margin-top:.75rem;background:none;border:none;color:#64748B;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.pin-back:hover{color:#2E75B6}
+.th-btn{display:block;width:100%;padding:10px 14px;margin-bottom:8px;border:1.5px solid #E2E8F0;border-radius:8px;background:#fff;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:left;color:#334155}
+.th-btn:hover{border-color:#2E75B6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="bm">A</div>
+      <div><div class="bn">ASTRAGEN INDIA</div><div class="bs">Performance Review Portal - AY 2025-26</div></div>
+    </div>
+    <div class="tr" id="topbarRight"></div>
+  </div>
+  <div id="root"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="loading" style="display:none;position:fixed;inset:0;background:rgba(13,27,42,.85);z-index:200;align-items:center;justify-content:center;flex-direction:column;gap:1rem"><div style="width:40px;height:40px;border:3px solid rgba(46,117,182,.3);border-top-color:#2E75B6;border-radius:50%;animation:spin 0.8s linear infinite"></div><div class="lmsg" style="color:#fff;font-size:14px;font-weight:500">Loading...</div></div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<div id="loading" style="display:none;position:fixed;inset:0;background:rgba(13,27,42,.85);z-index:200;
+  align-items:center;justify-content:center;flex-direction:column;gap:1rem">
+  <div style="width:40px;height:40px;border:3px solid rgba(46,117,182,.3);border-top-color:#2E75B6;
+    border-radius:50%;animation:spin 0.8s linear infinite"></div>
+  <div class="lmsg" style="color:#fff;font-size:14px;font-weight:500">Loading...</div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script>
+// ==== DATA ====
+var HEADS = [
+  {name:'Deepa Rane',email:'deepa.r@astragen.in'},
+  {name:'Santisri',email:'p.santisri@astragen.in'},
+  {name:'MSR Prasad',email:'msrprasad@astragen.in'}
+];
+var PDH = {name:'Vikram', email:'vikram@astragen.in'};
+
+var SECS = [
+{id:'pb',title:'Personality and Behaviour',sw:25,col:'n',kpis:[
+  {id:'discipline',name:'Discipline',w:4,lo:'Frequently late or absent; leaves tasks incomplete; disregards protocols.',de:'Occasionally inconsistent; generally follows norms but slips under pressure.',me:'Reliably punctual and organised; minor lapses are self-corrected.',hi:'Exemplary; upholds team norms without reminders; a standard-bearer for others.'},
+  {id:'collaboration',name:'Collaboration',w:4,lo:'Works in isolation; withholds context; creates bottlenecks.',de:'Participates when asked; shares some updates but not proactively.',me:'Shares progress regularly; supports peers; flags blockers in time.',hi:'Actively enables others; anticipates teammate needs; strengthens team output.'},
+  {id:'responsiveness',name:'Responsiveness',w:2,lo:'Does not reply within agreed timelines; requires repeated follow-up.',de:'Responds eventually but not always within agreed windows.',me:'Acknowledges all communications within agreed timelines.',hi:'Swift and substantive; raises concerns before they escalate.'},
+  {id:'alignment',name:'Alignment',w:2,lo:'Ignores briefs, style standards, or NCF/NCERT protocols.',de:'Understands standards in principle but applies them inconsistently.',me:'Consistently works within AstraGen academic and style guidelines.',hi:'Deeply internalises all standards; flags misalignments proactively.'},
+  {id:'ownership',name:'Ownership',w:5,lo:'Deflects errors; waits to be told; delivers minimum without accountability.',de:'Accepts responsibility when pointed out but does not proactively own problems.',me:'Owns tasks end-to-end; addresses issues without escalation most of the time.',hi:'Full accountability; resolves gaps before others notice.'},
+  {id:'communication',name:'Communication',w:4,lo:'Provides vague updates; communicates only when prompted.',de:'Communicates adequately but often lacks context or timing.',me:'Provides clear, timely updates with appropriate detail.',hi:'Communicates proactively at the right level; saves reviewer time consistently.'},
+  {id:'reliability',name:'Reliability',w:4,lo:'Commits to timelines and regularly falls short.',de:'Generally delivers but with occasional slippage.',me:'Consistently meets commitments; team can depend with minimal follow-up.',hi:'Delivers what is promised, when promised, every time.'}
+]},
+{id:'or',title:'Output and Results',sw:60,col:'t',kpis:[
+  {id:'subject_expertise',name:'Subject Expertise',w:14,lo:'Demonstrates shallow or outdated knowledge; cannot resolve content disputes authoritatively.',de:'Adequate subject knowledge for most situations; occasionally needs to defer or verify.',me:'Strong, current domain knowledge; resolves content questions confidently and accurately.',hi:'Deep expert command; proactively brings NCF/NCERT insights that elevate team output.'},
+  {id:'review_quality',name:'Curriculum Review Quality',w:14,lo:'Reviews are superficial, miss errors, or do not improve the quality of submitted work.',de:'Reviews catch obvious issues but miss nuanced problems; feedback is generic.',me:'Reviews are thorough, accurate, and improve submission quality meaningfully.',hi:'Reviews are exemplary; feedback is precise, pedagogically grounded, and consistently elevates output.'},
+  {id:'team_output',name:'Team Output Quality',w:12,lo:'Team consistently produces work below AstraGen quality standards; significant rework required.',de:'Team output meets a basic standard but lacks consistency across members.',me:'Team consistently meets the AstraPlus quality standard; output is classroom-ready.',hi:'Team output is publication-ready; sets the benchmark for other teams.'},
+  {id:'milestone_adh',name:'Milestone Adherence',w:10,lo:'Team regularly misses sprint and project deadlines; causes downstream delays.',de:'Team meets most deadlines but slips occasionally; risks not always flagged in time.',me:'Team consistently meets milestones; risks flagged early and managed proactively.',hi:'Team consistently delivers ahead of schedule; never a bottleneck in the pipeline.'},
+  {id:'feedback_eff',name:'Feedback Effectiveness',w:6,lo:'Feedback is vague, harsh, or demoralising; team members do not grow from it.',de:'Feedback is adequate but not consistently specific or actionable.',me:'Feedback is specific, constructive, and acted upon; team members improve visibly.',hi:'Feedback is transformative; team members cite it as a key driver of their development.'},
+  {id:'issue_res',name:'Issue Resolution',w:2,lo:'Blockers raised by the team remain unresolved for extended periods.',de:'Most issues resolved eventually but not always within reasonable timeframes.',me:'Issues resolved promptly; team is rarely blocked waiting for decisions.',hi:'Proactively anticipates and resolves issues before they become blockers.'},
+  {id:'reporting',name:'Reporting and Updates',w:2,lo:'Updates to PD Head are infrequent, vague, or only given when asked.',de:'Updates are regular but lack depth or context.',me:'Provides clear, timely updates to PD Head with appropriate detail.',hi:'Updates are proactive and insightful; consistently help PD Head make better decisions.'}
+]},
+{id:'pd',title:'Professional Development',sw:15,col:'p',kpis:[
+  {id:'mile',name:'MILE',w:2,lo:'Absent from MILE sessions or presents without adequate preparation.',de:'Attends most sessions; participates passively; presentations adequate but lack depth.',me:'Actively participates; presentations well-prepared and add value to team knowledge.',hi:'Standout contributor; presentations thoroughly researched and spark team discussion.'},
+  {id:'smile',name:'SMILE',w:0,lo:'Rarely participates; appears disengaged from team culture activities.',de:'Attends but participates minimally.',me:'Participates willingly; contributes to a positive team atmosphere.',hi:'Enthusiastic participant; actively energises the team.'},
+  {id:'cap_build',name:'Capacity Building',w:3,lo:'Attends training but does not apply learnings or contribute to team skill base.',de:'Applies some learnings to own work but does not share or support peers.',me:'Applies learnings consistently and occasionally supports peers.',hi:'Grows self and team simultaneously; mentors at least one peer.'},
+  {id:'initiative',name:'Initiative Taking',w:3,lo:'Waits to be directed on all tasks; does not identify gaps independently.',de:'Occasionally takes initiative on smaller tasks; defaults to waiting on significant matters.',me:'Regularly identifies and acts on gaps without being asked.',hi:'Consistently self-starting; spots strategic gaps; brings proposals and solutions.'},
+  {id:'proc_imp',name:'Process Improvement',w:3,lo:'Accepts status quo entirely; does not question inefficient processes.',de:'Notices inefficiencies but raises them informally without following through.',me:'Has raised at least one meaningful process concern and contributed to resolving it.',hi:'Has identified and implemented at least one meaningful workflow improvement this year.'},
+  {id:'tech_adp',name:'Technology Adoption',w:2,lo:'Resistant to new tools; avoids AI tools or collaborative platforms.',de:'Willing to try new tools when required but does not master them independently.',me:'Adopts new tools without resistance; reaches functional proficiency in reasonable time.',hi:'Early adopter; masters new tools quickly; uses technology to improve output.'},
+  {id:'innovation',name:'Innovation',w:2,lo:'Reproduces existing templates without attempting creative or pedagogical improvement.',de:'Makes minor variations to formats; does not propose anything meaningfully new.',me:'Has suggested at least one new approach or format that was considered or adopted.',hi:'Proposes and pilots new structures that improve team or learner experience.'}
+]}
+];
+
+var BANDS = [
+  {min:90,label:'Exceptional',          color:'#375623',bg:'#E2EFDA'},
+  {min:75,label:'Exceeds Expectations', color:'#2E5496',bg:'#DEEAF1'},
+  {min:60,label:'Meets Expectations',   color:'#7030A0',bg:'#EAD1DC'},
+  {min:45,label:'Developing',           color:'#C55A11',bg:'#FFF2CC'},
+  {min:0, label:'Needs Intervention',   color:'#C00000',bg:'#FCE4D6'}
+];
+
+// ==== CONFIG ====
+// Paste your Apps Script Web App URL below after deployment
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpLW65j9Hl2l-Ft-kQyKnD-HIwI6LdEgbWlkshkjug2BlEKf6THfPQD_YEhtI9mZC-zg/exec';
+
+// ==== STORAGE ====
+// Uses Google Sheets when SCRIPT_URL is set, falls back to memory
+var DB = [];
+var DB_LOADED = false;
+
+function dbAdd(sub, callback) {
+  DB.push(sub);
+  if (!SCRIPT_URL) { if(callback) callback(true); return; }
+  var payload = JSON.stringify({action:'submit', id:sub.id, name:sub.name,
+    desig:sub.desig, email:sub.email, thEmail:sub.thEmail, thName:sub.thName,
+    selfScores:sub.selfScores, remarks:sub.remarks, submittedAt:sub.submittedAt});
+  xhr('POST', payload, function(ok){ if(callback) callback(ok); });
+}
+
+function dbUpdate(id, patch, callback) {
+  for(var i=0;i<DB.length;i++){
+    if(DB[i].id===id){ for(var k in patch) DB[i][k]=patch[k]; break; }
+  }
+  if (!SCRIPT_URL) { if(callback) callback(true); return; }
+  var action = patch.pdScores ? 'savePD' : 'saveTH';
+  var payload = JSON.stringify({action:action, id:id,
+    thScores:patch.thScores||{}, pdScores:patch.pdScores||{},
+    thAt:patch.thAt||'', pdAt:patch.pdAt||''});
+  xhr('POST', payload, function(ok){ if(callback) callback(ok); });
+}
+
+function dbLoadAll(callback) {
+  if (!SCRIPT_URL) { callback(DB); return; }
+  xhr('GET', null, function(ok, data) {
+    if (ok && data && data.rows) {
+      DB = data.rows;
+      DB_LOADED = true;
+    }
+    callback(DB);
+  });
+}
+
+function dbAll(){ return DB; }
+
+function xhr(method, payload, callback) {
+  var req;
+  try { req = new XMLHttpRequest(); } catch(e) { callback(false); return; }
+  var url = SCRIPT_URL + (method==='GET' ? '?t='+Date.now() : '');
+  req.open(method, url, true);
+  req.onreadystatechange = function() {
+    if (req.readyState !== 4) return;
+    try {
+      var resp = JSON.parse(req.responseText);
+      callback(resp.status==='ok', resp);
+    } catch(e) { callback(false); }
+  };
+  req.onerror = function(){ callback(false); };
+  if (method === 'POST') {
+    req.setRequestHeader('Content-Type','text/plain');
+    req.send(payload);
+  } else {
+    req.send();
+  }
+}
+
+// ==== HELPERS ====
+function band(score){
+  for(var i=0;i<BANDS.length;i++) if(score>=BANDS[i].min) return BANDS[i];
+  return BANDS[BANDS.length-1];
+}
+function bcolor(v){
+  if(v<=3) return '#C00000';
+  if(v<=5) return '#7F6000';
+  if(v<=7) return '#2E75B6';
+  return '#375623';
+}
+function sbg(v){
+  var p=((v-1)/9)*100;
+  return 'linear-gradient(to right,'+bcolor(v)+' '+p+'%,#E2E8F0 '+p+'%)';
+}
+function score(scores){
+  var t=0;
+  for(var si=0;si<SECS.length;si++){
+    var sec=SECS[si];
+    for(var ki=0;ki<sec.kpis.length;ki++){
+      var k=sec.kpis[ki];
+      if(k.w>0) t+=((scores[k.id]||0)/10)*k.w;
+    }
+  }
+  return Math.round(t);
+}
+function toast(msg, type){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.className='toast '+(type||'');
+  el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); },3000);
+}
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ==== STATE ====
+var VIEW='home', ROLE=null, CUR=null, TH_SEL=HEADS[0].email;
+
+// ==== TOPBAR ====
+function renderTop(){
+  var el=document.getElementById('topbarRight');
+  if(!ROLE){ el.innerHTML=''; return; }
+  var cls={'reviewee':'rb-r','teamhead':'rb-t','pdhead':'rb-p'}[ROLE];
+  var lbl={'reviewee':'Reviewee','teamhead':'Team Head','pdhead':'PD Head'}[ROLE];
+  el.innerHTML='<span class="rbadge '+cls+'">'+lbl+'</span>'
+    +'<button class="btn bx-b bs-b" onclick="go(\'home\',null)">Switch Role</button>';
+}
+
+// ==== RENDER ====
+function render(){
+  renderTop();
+  var root=document.getElementById('root');
+  if(!root){ alert('ERROR: root element not found'); return; }
+  var html='';
+  if(VIEW==='home')    html=vHome();
+  else if(VIEW==='rf') html=vRForm();
+  else if(VIEW==='rs') html=vRSuccess();
+  else if(VIEW==='th') html=vTHDash();
+  else if(VIEW==='tr') html=vTHReview();
+  else if(VIEW==='pd') html=vPDDash();
+  else if(VIEW==='pr') html=vPDDetail();
+  root.innerHTML=html;
+  initSliders();
+}
+
+function go(view, role){
+  if(role!==undefined) ROLE=role;
+  if((view==='pd') && VIEW!=='pd') DB_LOADED=false;
+  VIEW=view;
+  render();
+}
+
+function initSliders(){
+  var els=document.querySelectorAll('input[type=range]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i]; var v=parseInt(el.value);
+    el.style.background=sbg(v);
+  }
+}
+
+function upd(el,bid){
+  var v=parseInt(el.value);
+  var b=document.getElementById(bid);
+  if(b){ b.textContent=v; b.style.background=bcolor(v); }
+  el.style.background=sbg(v);
+}
+
+// ==== HOME ====
+function vHome(){
+  return '<div class="main home">'
+    +'<h1>Performance Review Portal</h1>'
+    +'<p class="sub">AY 2025-26 - Subject Heads Review</p>'
+    +'<div class="rcards" style="max-width:560px">'
+    +'<div class="rcard ct" onclick="startSelfReview()">'
+    +'<div class="ri">[ Form ]</div><h2>Self-Review</h2>'
+    +'<p>Fill your self-review for AY 2025-26.</p></div>'
+    +'<div class="rcard cg" onclick="pdHeadLogin()">'
+    +'<div class="ri">[ Stats ]</div><h2>I am Vikram</h2>'
+    +'<p>View all submissions and add final scores.</p></div>'
+    +'</div></div>';
+}
+
+
+// ==== REVIEWEE FORM ====
+function vRForm(){
+  var opts=''; for(var i=0;i<HEADS.length;i++) opts+='<option value="'+HEADS[i].email+'"'+(HEADS[i].email===TH_SEL?' selected':'')+'>'+HEADS[i].name+'</option>';
+  var _head=null; for(var i=0;i<HEADS.length;i++) if(HEADS[i].email===TH_SEL){ _head=HEADS[i]; break; }
+  var _name=_head?_head.name:'';
+  var h='<div class="main"><button class="back" onclick="go(\'home\',null)">&lt; Back</button>'
+    +'<div class="card"><div class="ch hn"><div><h2>Self-Review Form</h2><p>AY 2025-26 - Subject Heads Review</p></div></div>'
+    +'<div class="cb">'
+    +'<div style="background:var(--g1);border-radius:8px;padding:12px 16px;margin-bottom:1rem;font-size:14px;color:var(--g4)">'
+    +'Reviewing as: <strong>'+_name+'</strong></div>'
+    +'<div style="display:none"><input id="fn" value="'+_name+'"><input id="fd" value="'+_name+'">'
+    +'<input id="fe" type="email" value="'+TH_SEL+'"><select id="fth">'+opts+'</select></div>'
+    +'</div></div>';
+
+  for(var si=0;si<SECS.length;si++){
+    var sec=SECS[si];
+    var hcls=sec.col==='n'?'hn':sec.col==='t'?'ht':'hp';
+    var wcls=sec.col==='n'?'kn-c':sec.col==='t'?'kt-c':'kp-c';
+    h+='<div class="card"><div class="ch '+hcls+'"><div><h2>'+sec.title+'</h2><p>Segment weight: '+sec.sw+'%</p></div></div><div class="cb">';
+    for(var ki=0;ki<sec.kpis.length;ki++){
+      var k=sec.kpis[ki]; var isC=(k.w===0);
+      h+='<div class="krow"><div class="khead"><span class="kn">'+k.name+'</span>'
+        +'<span class="kw '+(isC?'ku-c':wcls)+'">'+(isC?'Culture':k.w+'%')+'</span></div>'
+        +'<div class="kb">'
+        +'<div class="bands">'
+        +'<div class="band b1"><span class="bl">1-3 Below</span>'+esc(k.lo)+'</div>'
+        +'<div class="band b2"><span class="bl">4-5 Developing</span>'+esc(k.de)+'</div>'
+        +'<div class="band b3"><span class="bl">6-7 Meets</span>'+esc(k.me)+'</div>'
+        +'<div class="band b4"><span class="bl">8-10 Exceeds</span>'+esc(k.hi)+'</div>'
+        +'</div>'
+        +'<div class="srow"><span style="font-size:11px;color:var(--g3);white-space:nowrap">Self Score</span>'
+        +'<input type="range" min="1" max="10" value="5" id="s_'+k.id+'" oninput="upd(this,\'b_'+k.id+'\')">'
+        +'<div class="bub" id="b_'+k.id+'" style="background:#2E75B6">5</div>'
+        +'</div></div></div>';
+    }
+    h+='<div class="fg mt"><label>Evidence and Key Examples - '+sec.title+'</label>'
+      +'<textarea id="r_'+sec.id+'" placeholder="Cite at least one specific example..."></textarea></div>'
+      +'</div></div>';
+  }
+  h+='<div class="abar"><button class="btn bx-b" onclick="go(\'home\',null)">Cancel</button>'
+    +'<button class="btn bn-b" onclick="submitR()">Submit Self-Review &gt;</button></div></div>';
+  return h;
+}
+
+function submitR(){
+  var name=(document.getElementById('fn')||{value:''}).value.trim();
+  var desig=(document.getElementById('fd')||{value:''}).value.trim();
+  var email=(document.getElementById('fe')||{value:''}).value.trim();
+  // For TH reviews, route directly to PD Head (Vikram)
+  var thEmail=PDH.email;
+  var thNameVal='Vikram';
+  if(!name||!desig||!email){ toast('Please fill in all required fields.','err'); return; }
+  if(email.indexOf('@astragen.in')<0){ toast('Please use your @astragen.in email.','err'); return; }
+  var sc={};
+  for(var si=0;si<SECS.length;si++) for(var ki=0;ki<SECS[si].kpis.length;ki++){
+    var k=SECS[si].kpis[ki];
+    var el=document.getElementById('s_'+k.id);
+    sc[k.id]=el?parseInt(el.value):5;
+  }
+  var rm={};
+  for(var si=0;si<SECS.length;si++){
+    var el=document.getElementById('r_'+SECS[si].id);
+    rm[SECS[si].id]=el?el.value:'';
+  }
+  var th=null; for(var i=0;i<HEADS.length;i++) if(HEADS[i].email===thEmail) th=HEADS[i];
+  var sub={
+    id:'s'+Date.now(), name:name, desig:desig, email:email,
+    thEmail:thEmail, thName:thNameVal,
+    selfScores:sc, thScores:{}, pdScores:{}, remarks:rm,
+    status:'pending', submittedAt:new Date().toISOString()
+  };
+  showLoading('Saving your submission...');
+  dbAdd(sub, function(ok){
+    hideLoading();
+    if(!ok){ toast('Save failed. Please try again.','err'); return; }
+    CUR=sub; go('rs');
+  });
+}
+
+// ==== SUCCESS ====
+function vRSuccess(){
+  var sub=CUR;
+  var th=null; for(var i=0;i<HEADS.length;i++) if(HEADS[i].email===sub.thEmail) th=HEADS[i];
+  var thName=th?th.name:'Team Head';
+  // Email sent automatically by Apps Script
+  return '<div class="main" style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 60px)">'
+    +'<div class="card" style="max-width:500px;width:100%;text-align:center">'
+    +'<div class="ch hg" style="justify-content:center"><div><h2>Submitted Successfully</h2></div></div>'
+    +'<div class="cb">'
+    +'<p style="font-size:17px;font-weight:600;margin-bottom:.5rem">Thank you, '+esc(sub.name)+'!</p>'
+    +'<p style="color:var(--g3);font-size:14px;margin-bottom:1.5rem">Your self-review has been saved. Notify your Team Head <strong>'+esc(thName)+'</strong> to add their scores.</p>'
+    +'<div class="div"></div>'
+    +(SCRIPT_URL?'<div style="background:#E2EFDA;border-radius:8px;padding:12px;font-size:13px;color:#375623;margin-bottom:1rem">Notification sent automatically to Vikram.</div>':'<div style="background:#FFF2CC;border-radius:8px;padding:12px;font-size:13px;color:#7F6000;margin-bottom:1rem">Connect Google Sheets to enable automatic notifications.</div>')
+    +'<div class="div"></div>'
+    +'<button class="btn bx-b bs-b" onclick="go(\'home\',null)">Return to Home</button>'
+    +'</div></div></div>';
+}
+
+// ==== TH DASHBOARD ====
+function vTHDash(){
+  if (SCRIPT_URL && !DB_LOADED) {
+    showLoading('Loading submissions...');
+    dbLoadAll(function(){ DB_LOADED=true; hideLoading(); go('th'); });
+    return '<div class="main"><p style="color:#fff;padding:2rem">Loading...</p></div>';
+  }
+  var all=dbAll();
+  var mine=[];
+  for(var i=0;i<all.length;i++) if(all[i].thEmail===TH_SEL) mine.push(all[i]);
+  var opts='';
+  for(var i=0;i<HEADS.length;i++) opts+='<option value="'+HEADS[i].email+'"'+(HEADS[i].email===TH_SEL?' selected':'')+'>'+HEADS[i].name+'</option>';
+  var cards='';
+  if(mine.length===0) cards='<div class="empty"><p>No submissions yet from your team.</p></div>';
+  else{ cards='<div class="dgrid">'; for(var i=0;i<mine.length;i++) cards+=scard(mine[i],'th'); cards+='</div>'; }
+  return '<div class="main"><button class="back" onclick="go(\'home\',null)">&lt; Back</button>'
+    +'<div class="card"><div class="ch ha"><div><h2>Team Head Dashboard</h2><p>Select your name to view your team</p></div></div>'
+    +'<div class="cb"><div class="fg" style="max-width:360px"><label>I am</label>'
+    +'<select onchange="TH_SEL=this.value;go(\'th\')">'+opts+'</select>'
+    +'</div></div></div>'+cards+'</div>';
+}
+
+function scard(sub, viewer){
+  var sm={pending:'Awaiting TH Review',th_reviewed:'Awaiting PD Head',complete:'Complete'};
+  var sc={pending:'p-pend',th_reviewed:'p-rev',complete:'p-done'};
+  var sT=score(sub.selfScores);
+  var thkeys=Object.keys(sub.thScores); var tT=thkeys.length?score(sub.thScores):null;
+  var pdkeys=Object.keys(sub.pdScores); var pT=pdkeys.length?score(sub.pdScores):null;
+  var date=new Date(sub.submittedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  var btns='';
+  if(viewer==='th') btns='<button class="btn ba-b bs-b" onclick="openTH(\''+sub.id+'\')">'+( sub.status==='pending'?'Add Scores &gt;':'View / Edit')+'</button>';
+  else btns='<button class="btn bg-b bs-b" onclick="openPD(\''+sub.id+'\')">View Full Review &gt;</button>';
+  return '<div class="sc"><div class="sc-h"><div><div class="sc-n">'+esc(sub.name)+'</div>'
+    +'<div class="sc-d">'+esc(sub.desig)+'</div></div>'
+    +'<span class="pill '+sc[sub.status]+'">'+sm[sub.status]+'</span></div>'
+    +'<div class="sc-b"><div class="sc-m">Submitted '+date+' &middot; TH: '+esc(sub.thName)+'</div>'
+    +'<div class="ms">'
+    +'<div class="msi"><span class="ml">Self</span><span class="mv" style="color:'+band(sT).color+'">'+sT+'</span></div>'
+    +'<div class="msi"><span class="ml">Team Head</span><span class="mv" style="color:'+(tT!==null?band(tT).color:'#aaa')+'">'+(tT!==null?tT:'--')+'</span></div>'
+    +'<div class="msi"><span class="ml">PD Head</span><span class="mv" style="color:'+(pT!==null?band(pT).color:'#aaa')+'">'+(pT!==null?pT:'--')+'</span></div>'
+    +'</div><div>'+btns+'</div></div></div>';
+}
+
+// ==== TH REVIEW ====
+function openTH(id){ var all=dbAll(); for(var i=0;i<all.length;i++) if(all[i].id===id){ CUR=all[i]; break; } go('tr'); }
+
+function vTHReview(){
+  var sub=CUR;
+  var h='<div class="main"><button class="back" onclick="go(\'th\')">&lt; Back</button>'
+    +'<div class="card"><div class="ch ha"><div><h2>Team Head Review - '+esc(sub.name)+'</h2>'
+    +'<p>'+esc(sub.desig)+' - Submitted '+new Date(sub.submittedAt).toLocaleDateString('en-IN')+'</p></div></div>'
+    +'<div class="cb"><p style="font-size:13px;color:var(--g3)">Add your scores independently. The reviewee self-score is shown for reference only.</p></div></div>';
+
+  for(var si=0;si<SECS.length;si++){
+    var sec=SECS[si];
+    var hcls=sec.col==='n'?'hn':sec.col==='t'?'ht':'hp';
+    var wcls=sec.col==='n'?'kn-c':sec.col==='t'?'kt-c':'kp-c';
+    h+='<div class="card"><div class="ch '+hcls+'"><div><h2>'+sec.title+'</h2><p>Segment weight: '+sec.sw+'%</p></div></div><div class="cb">';
+    for(var ki=0;ki<sec.kpis.length;ki++){
+      var k=sec.kpis[ki]; var isC=(k.w===0);
+      var sv=sub.selfScores[k.id]||5;
+      var tv=(sub.thScores&&sub.thScores[k.id])||sv;
+      h+='<div class="krow"><div class="khead"><span class="kn">'+k.name+'</span>'
+        +'<span class="kw '+(isC?'ku-c':wcls)+'">'+(isC?'Culture':k.w+'%')+'</span></div>'
+        +'<div class="kb">'
+        +'<div class="bands">'
+        +'<div class="band b1"><span class="bl">1-3 Below</span>'+esc(k.lo)+'</div>'
+        +'<div class="band b2"><span class="bl">4-5 Developing</span>'+esc(k.de)+'</div>'
+        +'<div class="band b3"><span class="bl">6-7 Meets</span>'+esc(k.me)+'</div>'
+        +'<div class="band b4"><span class="bl">8-10 Exceeds</span>'+esc(k.hi)+'</div>'
+        +'</div>'
+        +'<div class="rg">'
+        +'<div><label>Reviewee Self-Score</label><div class="srow">'
+        +'<input type="range" min="1" max="10" value="'+sv+'" disabled id="sv_'+k.id+'">'
+        +'<div class="bub" style="background:'+bcolor(sv)+'">'+sv+'</div>'
+        +'</div></div>'
+        +'<div><label>Your Score (Team Head)</label><div class="srow">'
+        +'<input type="range" min="1" max="10" value="'+tv+'" id="tv_'+k.id+'" oninput="upd(this,\'tb_'+k.id+'\')">'
+        +'<div class="bub" id="tb_'+k.id+'" style="background:'+bcolor(tv)+'">'+tv+'</div>'
+        +'</div></div>'
+        +'</div></div></div>';
+    }
+    h+='</div></div>';
+  }
+  // Remarks
+  h+='<div class="card"><div class="ch hn"><div><h2>Reviewee Remarks</h2></div></div><div class="cb">';
+  for(var si=0;si<SECS.length;si++){
+    var rm=(sub.remarks&&sub.remarks[SECS[si].id])||'';
+    h+='<div class="fg" style="margin-bottom:1rem"><label>'+SECS[si].title+'</label>'
+      +'<div style="background:var(--g1);border-radius:8px;padding:12px 14px;font-size:13px;min-height:50px;border:1.5px solid var(--g2)">'
+      +(rm?esc(rm):'<em style="color:var(--g3)">No remarks submitted.</em>')+'</div></div>';
+  }
+  h+='</div></div>';
+  var subj='TH Review Completed - '+sub.name+' (AY 2025-26)';
+  var body='Hi '+PDH.name+',\n\nTeam Head review for '+sub.name+' ('+sub.desig+') is complete.\n\nPlease log in to the Performance Review Portal as PD Head to add your final scores.\n\nRegards,\n'+sub.thName;
+  var ml='mailto:'+PDH.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  h+='<div class="abar"><button class="btn bx-b" onclick="go(\'th\')">Cancel</button>'
+    +'<button class="btn ba-b" onclick="saveTH(false,\'\')">Save Scores</button>'
+    +'<button class="btn bn-b" onclick="saveTH(true,\'\')">'+'Submit and Notify Vikram &gt;</button>'
+    +'</div></div>';
+  return h;
+}
+
+function collectTH(){
+  var sc={};
+  for(var si=0;si<SECS.length;si++) for(var ki=0;ki<SECS[si].kpis.length;ki++){
+    var k=SECS[si].kpis[ki]; var el=document.getElementById('tv_'+k.id);
+    if(el) sc[k.id]=parseInt(el.value);
+  }
+  return sc;
+}
+
+function saveTH(notify, mlEnc){
+  var thScores=collectTH();
+  var patch={thScores:thScores, status:'th_reviewed', thAt:new Date().toISOString()};
+  showLoading('Saving scores...');
+  dbUpdate(CUR.id, patch, function(ok){
+    hideLoading();
+    if(!ok){ toast('Save failed. Please try again.','err'); return; }
+    CUR.thScores=thScores; CUR.status='th_reviewed';
+    toast('Scores saved!','ok');
+    if(notify){ setTimeout(function(){ window.location.href=decodeURIComponent(mlEnc); },600); setTimeout(function(){ go('th'); },1200); }
+  });
+}
+
+// ==== PD DASHBOARD ====
+function vPDDash(){
+  if(!DB_LOADED){
+    dbLoadAll(function(){ render(); });
+    return '<div class="main"><div style="color:#fff;padding:3rem;text-align:center"><div style="font-size:18px">Loading submissions...</div></div></div>';
+  }
+  var all=dbAll();
+  var pend=0,rev=0,done=0;
+  for(var i=0;i<all.length;i++){
+    if(all[i].status==='pending') pend++;
+    else if(all[i].status==='th_reviewed') rev++;
+    else done++;
+  }
+  var h='<div class="main"><button class="back" onclick="go(\'home\',null)">&lt; Back</button>'
+    +'<div class="sgrid">'
+    +'<div class="scard"><div class="sl">Total</div><div class="sv" style="color:var(--navy)">'+all.length+'</div></div>'
+    +'<div class="scard"><div class="sl">Awaiting TH</div><div class="sv" style="color:var(--amber)">'+pend+'</div></div>'
+    +'<div class="scard"><div class="sl">Awaiting PD</div><div class="sv" style="color:var(--teal)">'+rev+'</div></div>'
+    +'<div class="scard"><div class="sl">Complete</div><div class="sv" style="color:var(--green)">'+done+'</div></div>'
+    +'</div>';
+  if(all.length===0){
+    h+='<div class="empty"><p>No submissions yet.</p></div>';
+  } else {
+    var sm={pending:'Awaiting TH',th_reviewed:'Awaiting PD',complete:'Complete'};
+    var sc={pending:'p-pend',th_reviewed:'p-rev',complete:'p-done'};
+    var rows='';
+    for(var i=0;i<all.length;i++){
+      var sub=all[i];
+      var sT=score(sub.selfScores);
+      var thkeys=Object.keys(sub.thScores); var tT=thkeys.length?score(sub.thScores):null;
+      var pdkeys=Object.keys(sub.pdScores); var pT=pdkeys.length?score(sub.pdScores):null;
+      var fin=pT!==null?pT:(tT!==null?tT:sT);
+      var bi=band(fin);
+      rows+='<tr><td style="font-weight:600">'+esc(sub.name)+'</td>'
+        +'<td style="color:var(--g3)">'+esc(sub.desig)+'</td>'
+        +'<td>'+esc(sub.thName)+'</td>'
+        +'<td><span class="pill '+sc[sub.status]+'">'+sm[sub.status]+'</span></td>'
+        +'<td style="font-family:JetBrains Mono,monospace;color:'+band(sT).color+';font-weight:600">'+sT+'</td>'
+        +'<td style="font-family:JetBrains Mono,monospace;color:'+(tT!==null?band(tT).color:'#aaa')+';font-weight:600">'+(tT!==null?tT:'--')+'</td>'
+        +'<td style="font-family:JetBrains Mono,monospace;color:'+bi.color+';font-weight:700;font-size:16px">'+fin+'</td>'
+        +'<td><span class="chip" style="background:'+bi.bg+';color:'+bi.color+'">'+bi.label+'</span></td>'
+        +'<td><button class="btn bg-b bs-b" onclick="openPD(\''+sub.id+'\')">Review &gt;</button></td></tr>';
+    }
+    h+='<div class="card"><div class="ch hg"><div><h2>All Submissions</h2><p>Weighted scores visible here only</p></div></div>'
+      +'<div class="cb" style="padding:0;overflow-x:auto">'
+      +'<table class="tbl"><thead><tr>'
+      +'<th>Name</th><th>Role</th><th>TH</th><th>Status</th><th>Self</th><th>TH Score</th><th>Weighted</th><th>Band</th><th></th>'
+      +'</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+function openPD(id){ var all=dbAll(); for(var i=0;i<all.length;i++) if(all[i].id===id){ CUR=all[i]; break; } go('pr'); }
+
+// ==== PD DETAIL ====
+function vPDDetail(){
+  var sub=CUR;
+  var sT=score(sub.selfScores);
+  var thkeys=Object.keys(sub.thScores); var tT=thkeys.length?score(sub.thScores):null;
+  var bi=band(tT!==null?tT:sT);
+  var h='<div class="main"><button class="back" onclick="go(\'pd\')">&lt; Back</button>'
+    +'<div class="card"><div class="ch hg">'
+    +'<div><h2>'+esc(sub.name)+' - Full Review</h2><p>'+esc(sub.desig)+' - TH: '+esc(sub.thName)+'</p></div>'
+    +'<div style="text-align:right"><div style="font-family:JetBrains Mono,monospace;font-size:28px;font-weight:700;color:#fff">'+(tT!==null?tT:sT)+'<span style="font-size:14px;opacity:.6">/100</span></div>'
+    +'<div style="font-size:11px;color:rgba(255,255,255,.6)">'+(tT!==null?'TH':'Self')+' score</div></div>'
+    +'</div>'
+    +'<div class="cb"><div class="ss">'
+    +'<div class="ssi"><div class="l">Self Score</div><div class="v" style="color:'+band(sT).color+'">'+sT+'</div></div>'
+    +'<div class="ssi"><div class="l">Team Head</div><div class="v" style="color:'+(tT!==null?band(tT).color:'#aaa')+'">'+(tT!==null?tT:'--')+'</div></div>'
+    +'<div class="ssi"><div class="l">Band</div><div class="v" style="font-size:14px;color:'+bi.color+'">'+bi.label+'</div></div>'
+    +'</div></div></div>';
+
+  for(var si=0;si<SECS.length;si++){
+    var sec=SECS[si];
+    var hcls=sec.col==='n'?'hn':sec.col==='t'?'ht':'hp';
+    var wcls=sec.col==='n'?'kn-c':sec.col==='t'?'kt-c':'kp-c';
+    h+='<div class="card"><div class="ch '+hcls+'"><div><h2>'+sec.title+'</h2><p>Segment weight: '+sec.sw+'%</p></div></div><div class="cb">';
+    for(var ki=0;ki<sec.kpis.length;ki++){
+      var k=sec.kpis[ki]; var isC=(k.w===0);
+      var sv=sub.selfScores[k.id]||5;
+      var tv=(sub.thScores&&sub.thScores[k.id])||null;
+      var pv=(sub.pdScores&&sub.pdScores[k.id])||(tv||sv);
+      h+='<div class="krow"><div class="khead"><span class="kn">'+k.name+'</span>'
+        +'<span class="kw '+(isC?'ku-c':wcls)+'">'+(isC?'Culture':k.w+'%')+'</span>'
+        +(!isC?'<span style="font-family:JetBrains Mono,monospace;font-size:11px;color:var(--g3)">'+((pv/10)*k.w).toFixed(1)+'/'+k.w+'</span>':'')
+        +'</div><div class="kb">'
+        +'<div class="bands">'
+        +'<div class="band b1"><span class="bl">1-3 Below</span>'+esc(k.lo)+'</div>'
+        +'<div class="band b2"><span class="bl">4-5 Developing</span>'+esc(k.de)+'</div>'
+        +'<div class="band b3"><span class="bl">6-7 Meets</span>'+esc(k.me)+'</div>'
+        +'<div class="band b4"><span class="bl">8-10 Exceeds</span>'+esc(k.hi)+'</div>'
+        +'</div>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px">'
+        +'<div><div style="font-size:11px;font-weight:600;color:var(--g3);text-transform:uppercase;margin-bottom:6px">Self</div>'
+        +'<div class="srow"><input type="range" min="1" max="10" value="'+sv+'" disabled id="psv_'+k.id+'">'
+        +'<div class="bub" style="background:'+bcolor(sv)+';min-width:32px;height:32px;font-size:13px">'+sv+'</div></div></div>'
+        +'<div><div style="font-size:11px;font-weight:600;color:var(--g3);text-transform:uppercase;margin-bottom:6px">Team Head</div>'
+        +'<div class="srow"><input type="range" min="1" max="10" value="'+(tv||sv)+'" disabled id="ptv_'+k.id+'" style="opacity:'+(tv?1:.4)+'">'
+        +'<div class="bub" style="background:'+(tv?bcolor(tv):'#aaa')+';min-width:32px;height:32px;font-size:13px">'+(tv||'--')+'</div></div></div>'
+        +'<div><div style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;margin-bottom:6px">PD Head Score</div>'
+        +'<div class="srow"><input type="range" min="1" max="10" value="'+pv+'" id="pv_'+k.id+'" oninput="upd(this,\'pb_'+k.id+'\')">'
+        +'<div class="bub" id="pb_'+k.id+'" style="background:'+bcolor(pv)+';min-width:32px;height:32px;font-size:13px">'+pv+'</div></div></div>'
+        +'</div></div></div>';
+    }
+    h+='</div></div>';
+  }
+  // Remarks
+  h+='<div class="card"><div class="ch hn"><div><h2>Reviewee Remarks</h2></div></div><div class="cb">';
+  for(var si=0;si<SECS.length;si++){
+    var rm=(sub.remarks&&sub.remarks[SECS[si].id])||'';
+    h+='<div class="fg" style="margin-bottom:1rem"><label>'+SECS[si].title+'</label>'
+      +'<div style="background:var(--g1);border-radius:8px;padding:12px 14px;font-size:13px;min-height:50px;border:1.5px solid var(--g2)">'
+      +(rm?esc(rm):'<em style="color:var(--g3)">No remarks submitted.</em>')+'</div></div>';
+  }
+  h+='</div></div>';
+  // Email sent automatically by Apps Script
+  h+='<div class="abar"><button class="btn bx-b" onclick="go(\'pd\')">Cancel</button>'
+    +'<button class="btn bt-b" onclick="savePD(false,\'\')">Save PD Scores</button>'
+    +'<button class="btn bg-b" onclick="savePD(true,\'\')">'+'Mark Complete and Notify &gt;</button>'
+    +'</div></div>';
+  return h;
+}
+
+function collectPD(){
+  var sc={};
+  for(var si=0;si<SECS.length;si++) for(var ki=0;ki<SECS[si].kpis.length;ki++){
+    var k=SECS[si].kpis[ki]; var el=document.getElementById('pv_'+k.id);
+    if(el) sc[k.id]=parseInt(el.value);
+  }
+  return sc;
+}
+
+function savePD(notify, mlEnc){
+  var pdScores=collectPD();
+  var patch={pdScores:pdScores};
+  if(notify){ patch.status='complete'; patch.pdAt=new Date().toISOString(); }
+  showLoading('Saving scores...');
+  dbUpdate(CUR.id, patch, function(ok){
+    hideLoading();
+    if(!ok){ toast('Save failed. Please try again.','err'); return; }
+    CUR.pdScores=pdScores; if(notify) CUR.status='complete';
+    toast(notify?'Marked complete!':'Scores saved!','ok');
+    if(notify){ setTimeout(function(){ window.location.href=decodeURIComponent(mlEnc); },600); setTimeout(function(){ go('pd'); },1200); }
+  });
+}
+
+// ==== LOADING OVERLAY ====
+function showLoading(msg) {
+  var el = document.getElementById('loading');
+  if (!el) return;
+  el.querySelector('.lmsg').textContent = msg || 'Loading...';
+  el.style.display = 'flex';
+}
+function hideLoading() {
+  var el = document.getElementById('loading');
+  if (el) el.style.display = 'none';
+}
+
+
+// ==== CONFIG ====
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpLW65j9Hl2l-Ft-kQyKnD-HIwI6LdEgbWlkshkjug2BlEKf6THfPQD_YEhtI9mZC-zg/exec';
+var PDH_EMAIL  = 'vikram@astragen.in';
+var SUPERVISOR_EMAIL = '';
+
+// ==== STORAGE ====
+var DB = [];
+var DB_LOADED = false;
+
+function dbAdd(sub, callback) {
+  DB.push(sub);
+  if (!SCRIPT_URL) { if(callback) callback(true); return; }
+  var payload = JSON.stringify({action:'submit', id:sub.id, name:sub.name,
+    desig:sub.desig, email:sub.email, thEmail:sub.thEmail, thName:sub.thName,
+    selfScores:sub.selfScores, remarks:sub.remarks, submittedAt:sub.submittedAt});
+  postData(payload, callback);
+}
+
+function dbUpdate(id, patch, callback) {
+  for(var i=0;i<DB.length;i++){
+    if(DB[i].id===id){ for(var k in patch) DB[i][k]=patch[k]; break; }
+  }
+  if (!SCRIPT_URL) { if(callback) callback(true); return; }
+  var action = patch.pdScores ? 'savePD' : 'saveTH';
+  var payload = JSON.stringify({action:action, id:id,
+    thScores:patch.thScores||{}, pdScores:patch.pdScores||{},
+    thAt:patch.thAt||'', pdAt:patch.pdAt||'',
+    pdHeadEmail:PDH_EMAIL, supervisorEmail:SUPERVISOR_EMAIL});
+  postData(payload, callback);
+}
+
+function dbLoadAll(callback) {
+  if (!SCRIPT_URL) { DB_LOADED=true; callback(DB); return; }
+  var done=false;
+  var timer=setTimeout(function(){ if(!done){ done=true; DB_LOADED=true; callback(DB); }},15000);
+  function tryLoad(method, body){
+    var opts={method:method,headers:{'Content-Type':'text/plain'}};
+    if(body) opts.body=body;
+    fetch(SCRIPT_URL,opts)
+      .then(function(r){ return r.text(); })
+      .then(function(txt){
+        if(done) return;
+        try{
+          var data=JSON.parse(txt);
+          if(data&&data.status==='ok'){ done=true; clearTimeout(timer); DB=data.rows||[]; DB_LOADED=true; callback(DB); }
+          else if(method==='POST') tryLoad('GET',null);
+          else { done=true; clearTimeout(timer); DB_LOADED=true; callback(DB); }
+        }catch(e){
+          if(method==='POST') tryLoad('GET',null);
+          else { done=true; clearTimeout(timer); DB_LOADED=true; callback(DB); }
+        }
+      })
+      .catch(function(){
+        if(!done){
+          if(method==='POST') tryLoad('GET',null);
+          else { done=true; clearTimeout(timer); DB_LOADED=true; callback(DB); }
+        }
+      });
+  }
+  tryLoad('POST',JSON.stringify({action:'get'}));
+}
+
+function dbAll(){ return DB; }
+
+function postData(payload, callback) {
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:payload})
+    .then(function(){ if(callback) callback(true); })
+    .catch(function(){ if(callback) callback(false); });
+}
+
+function showLoading(msg){
+  var el=document.getElementById('loading');
+  if(el){ el.querySelector('.lmsg').textContent=msg||'Loading...'; el.style.display='flex'; }
+}
+function hideLoading(){
+  var el=document.getElementById('loading'); if(el) el.style.display='none';
+}
+
+// ==== PINS ====
+var ALL_PINS = {'deepa.r@astragen.in':'4293','p.santisri@astragen.in':'2047','msrprasad@astragen.in':'1586','pdhead':'7799'};
+
+function requirePIN(role, name, email, onSuccess) {
+  var key=(role==='pdhead')?'pdhead':String(email);
+  var pin=ALL_PINS[key];
+  if(!pin){ onSuccess(); return; }
+  var label=(role==='pdhead')?'Vikram (PD Head)':name;
+  var ov=document.createElement('div');
+  ov.className='pin-overlay'; ov.id='pin-overlay';
+  ov.innerHTML='<div class="pin-box">'
+    +'<h2>Enter Your PIN</h2>'
+    +'<p>Access for <strong>'+label+'</strong> is PIN protected.</p>'
+    +'<input class="pin-input" id="pin-inp" type="password" maxlength="10" placeholder="----">'
+    +'<div class="pin-err" id="pin-err"></div>'
+    +'<button class="pin-btn" id="pin-ok">Confirm</button>'
+    +'<br><button class="pin-back" onclick="closePIN()">Cancel</button>'
+    +'</div>';
+  window._pinOk=onSuccess; window._pinVal=String(pin);
+  document.body.appendChild(ov);
+  document.getElementById('pin-ok').onclick=checkPIN;
+  document.getElementById('pin-inp').onkeydown=function(e){ if(e.key==='Enter') checkPIN(); };
+  setTimeout(function(){ var el=document.getElementById('pin-inp'); if(el) el.focus(); },100);
+}
+
+function checkPIN(){
+  var inp=document.getElementById('pin-inp');
+  var err=document.getElementById('pin-err');
+  if(!inp) return;
+  var entered=inp.value; var correct=String(window._pinVal||''); var cb=window._pinOk;
+  if(entered===correct){ closePIN(); if(cb) cb(); }
+  else{
+    if(err) err.textContent='Incorrect PIN. Please try again.';
+    inp.value='';
+    setTimeout(function(){ var el=document.getElementById('pin-inp'); if(el) el.focus(); },100);
+  }
+}
+
+function closePIN(){
+  var ov=document.getElementById('pin-overlay'); if(ov) ov.remove();
+  window._pinOk=null; window._pinVal=null;
+}
+
+function pdHeadLogin(){
+  requirePIN('pdhead','Vikram','pdhead',function(){ go('pd','pdhead'); });
+}
+
+function showRevieweeSelect(){
+  var opts='';
+  for(var i=0;i<HEADS.length;i++){
+    opts+='<button class="th-btn" onclick="selectReviewee(\''+HEADS[i].name+'\',\''+HEADS[i].email+'\')">'+HEADS[i].name+'</button>';
+  }
+  var ov=document.createElement('div');
+  ov.className='pin-overlay'; ov.id='rv-sel-ov';
+  ov.innerHTML='<div class="pin-box" style="width:360px">'
+    +'<h2>Who are you?</h2><p style="margin-bottom:1rem">Select your name to continue.</p>'
+    +opts
+    +'<br><button class="pin-back" onclick="document.getElementById(\'rv-sel-ov\').remove()">Cancel</button>'
+    +'</div>';
+  document.body.appendChild(ov);
+}
+
+function selectReviewee(name,email){
+  var ov=document.getElementById('rv-sel-ov'); if(ov) ov.remove();
+  TH_SEL=email;
+  requirePIN('reviewee',name,email,function(){ go('rf','reviewee'); });
+}
+
+function startSelfReview(){
+  if(HEADS.length===1){ TH_SEL=HEADS[0].email; requirePIN('reviewee',HEADS[0].name,HEADS[0].email,function(){ go('rf','reviewee'); }); }
+  else showRevieweeSelect();
+}
+
+// ==== BOOT ====
+render();
+</script>
+</body>
+</html>
